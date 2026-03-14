@@ -1,0 +1,35 @@
+title: Example
+system: template
+author: Test Author
+version: 1.0
+
+vars:
+  example_var1: 6
+  example_var2: 'Hello World'
+
+sections:
+  start:
+    title: Start Section
+    text: 'This is a test section, visits: {s.visits} something, variable foo={s.foo}'
+    vars: { foo: 'bar' }
+    options:
+      test1: ['Go to test 1', test1]
+      example:
+        text: Go to test 2
+        goto: test2
+
+  test1:
+    title: Test 1 Section
+    text: 'This is Test 1, example_var1={s.example_var1}'
+    vars: { example_var1: 42 }
+    options:
+      start: ['Return to start', start]
+      increase_var1:
+        text: Increase example_var1 by 1
+        run: s.example_var1 = s.example_var1 + 1
+
+  test2:
+    title: Test 2 Section
+    text: This is test 2
+    options:
+      start: ['Return to start', start]

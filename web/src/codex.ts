@@ -99,7 +99,7 @@ Alpine.data('appState', () => ({
 
     this.section = {
       id: section.id,
-      title: niceify(section.id),
+      title: niceify(section.title),
       text: newlineToBr(section.text),
       options: section.options,
     }

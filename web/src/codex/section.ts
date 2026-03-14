@@ -44,6 +44,7 @@ export class Section {
 
   // Private constructor used by static parse method
   private constructor(id: string, title: string, content: string) {
+    console.log(`Creating section ${id} - ${title}`)
     this.id = id
     this._title = title
     this._text = content

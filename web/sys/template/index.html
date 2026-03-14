@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/pngl" href="book.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codex Loading...</title>
+    <script type="module" src="../../src/codex.ts"></script>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body x-data="appState">
+    <section>
+      <header x-text="section.title"></header>
+      <hr />
+      <main x-html="section.text">Please wait while the story loads...</main>
+      <hr />
+      <nav>
+        <template x-for="[id, option] in Array.from(section.options)" :key="id">
+          <a x-text="option.text" @click="takeOption(option)"></a>
+        </template>
+      </nav>
+    </section>
+
+    <footer @click="sheetVisible = !sheetVisible">
+      <div>
+        <strong>Example Sheet/Status</strong>
+      </div>
+
+      <table x-transition.duration.200ms>
+        <tr>
+          <td>Example 1:</td>
+          <td x-text="state.example_var1"></td>
+        </tr>
+        <tr>
+          <td>Example 2:</td>
+          <td x-text="state.example_var2"></td>
+        </tr>
+      </table>
+    </footer>
+
+    <dialog x-ref="notifyDialog" closedby="any">
+      <p x-html="notifyMsg"></p>
+      <div>
+        <button autofocus @click="$refs.notifyDialog.close()">OK</button>
+      </div>
+    </dialog>
+
+    <dialog x-ref="confirmDialog">
+      <p x-html="confirmMsg"></p>
+      <div>
+        <button @click="confirmResult(true)">Yes</button>
+        <button autofocus @click="confirmResult(false)">No</button>
+      </div>
+    </dialog>
+  </body>
+</html>
