@@ -155,7 +155,7 @@ sections:
       - Finally, roll one six-sided dice (🎲) and add 6 to determine your LUCK.
     options:
       roll_scores:
-        text: 'Roll/re-roll scores: 🎲 🎲 🎲'
+        text: 'Roll/re-roll scores: 🎲'
         run: |
           skill = d(6) + 6
           stamina = d(6) + d(6) + 12
@@ -172,7 +172,7 @@ sections:
 
   pick_potion:
     text: >
-      You may take one bottle of a magical potion which will aid you on your quest. You may choose to take a bottle of any of the following potions:
+      You may take one magical potion which will aid you on your quest. You may choose to take a bottle of any of the following potions:
     options:
       skill_potion:
         text: 'Potion of Skill'

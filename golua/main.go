@@ -54,6 +54,9 @@ func doString(this js.Value, args []js.Value) interface{} {
 	}
 
 	str := args[0].String()
+	if str == "" || str == "<null>" || str == "<undefined>" {
+		return js.Null()
+	}
 
 	err := luaState.DoString(str)
 	if err != nil {
